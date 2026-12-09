@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src https://generativelanguage.googleapis.com; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="description" content="MANDISETU: compare mandi prices, see net returns after costs, pool produce with FPOs, and track orders.">
+<meta name="theme-color" content="#2e7d32">
+<title>Market Prices – MANDISETU</title>
+<link rel="stylesheet" href="css/styles.css"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg">
+<script defer src="js/calc.js"></script><script defer src="js/data.js"></script><script defer src="js/i18n.js"></script><script defer src="js/more.js"></script><script defer src="js/ui.js"></script><script defer src="js/app.js"></script>
+</head><body data-page="prices">
+<a class="skip" href="#pg">Skip to content</a>
+<header class="ph"><img src="assets/mandi.svg" alt="A busy mandi with market stalls and fresh produce" width="800" height="300"><div class="pt"><h1 data-hi="मंडी भाव की जानकारी">Market price intelligence</h1><p data-hi="मंडी, ग्रेड, इकाई और तारीख से भाव की तुलना करें।">Compare prices by market, grade, unit and date.</p></div></header>
+<div class="bar0"><b id="tg"></b><div><button id="say" aria-label="Read aloud">🔊</button> <select id="lang" aria-label="Language"><option value="en">English</option><option value="hi">हिन्दी</option></select></div></div>
+<main><div class="warn" id="wn" role="note"></div><div id="pg" class="page" tabindex="-1"></div>
+<section class="sx"><h2 class="rv" data-hi="भाव कैसे पढ़ें">How to read the prices</h2><div class="dg"><div class="card rv" style="--i:0"><div class="ic" aria-hidden="true">🎯</div><h3>Modal price</h3><p>The most common price at which the crop traded that day.</p></div><div class="card rv" style="--i:1"><div class="ic" aria-hidden="true">↔️</div><h3>Min–Max range</h3><p>The lowest and highest trades. A wide range means prices are uncertain.</p></div><div class="card rv" style="--i:2"><div class="ic" aria-hidden="true">🏷️</div><h3>Compare the same grade</h3><p>Quality grade changes price. Always compare the same grade and unit.</p></div><div class="card rv" style="--i:3"><div class="ic" aria-hidden="true">🗓️</div><h3>Check the date</h3><p>Old prices mislead. Prefer today's data and confirm at the mandi.</p></div></div></section></main>
+<footer>🌾 MANDISETU · Demo prototype with sample data. Estimates and AI suggestions are not guaranteed.</footer>
+<nav id="nav" aria-label="Main"></nav><noscript>Please enable JavaScript to use MANDISETU.</noscript>
+</body></html>
