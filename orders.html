@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src https://generativelanguage.googleapis.com; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="description" content="MANDISETU: compare mandi prices, see net returns after costs, pool produce with FPOs, and track orders.">
+<meta name="theme-color" content="#2e7d32">
+<title>My Orders – MANDISETU</title>
+<link rel="stylesheet" href="css/styles.css"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg">
+<script defer src="js/calc.js"></script><script defer src="js/data.js"></script><script defer src="js/i18n.js"></script><script defer src="js/more.js"></script><script defer src="js/ui.js"></script><script defer src="js/app.js"></script>
+</head><body data-page="orders">
+<a class="skip" href="#pg">Skip to content</a>
+<header class="ph"><img src="assets/order.svg" alt="A delivery truck carrying boxes with a payment coin" width="800" height="300"><div class="pt"><h1 data-hi="अपने ऑर्डर ट्रैक करें">Track your orders</h1><p data-hi="हर अनुरोध और उसकी स्थिति देखें।">See every request and its current status.</p></div></header>
+<div class="bar0"><b id="tg"></b><div><button id="say" aria-label="Read aloud">🔊</button> <select id="lang" aria-label="Language"><option value="en">English</option><option value="hi">हिन्दी</option></select></div></div>
+<main><div class="warn" id="wn" role="note"></div><div id="pg" class="page" tabindex="-1"></div>
+<section class="sx"><h2 class="rv" data-hi="ऑर्डर कैसे आगे बढ़ता है">How an order moves</h2><div class="dg"><div class="card rv" style="--i:0"><div class="ic" aria-hidden="true">📝</div><h3>Requested</h3><p>You send a selling request.</p></div><div class="card rv" style="--i:1"><div class="ic" aria-hidden="true">✅</div><h3>Accepted</h3><p>The buyer or FPO agrees to the terms.</p></div><div class="card rv" style="--i:2"><div class="ic" aria-hidden="true">🔎</div><h3>Quality check</h3><p>Grade and weight are verified.</p></div><div class="card rv" style="--i:3"><div class="ic" aria-hidden="true">🚚</div><h3>Dispatched</h3><p>Produce leaves for the buyer.</p></div><div class="card rv" style="--i:4"><div class="ic" aria-hidden="true">💰</div><h3>Paid</h3><p>Payment is received. Keep your receipt.</p></div></div></section></main>
+<footer>🌾 MANDISETU · Demo prototype with sample data. Estimates and AI suggestions are not guaranteed.</footer>
+<nav id="nav" aria-label="Main"></nav><noscript>Please enable JavaScript to use MANDISETU.</noscript>
+</body></html>

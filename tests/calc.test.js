@@ -1,0 +1,18 @@
+const assert=require("assert"),fs=require("fs"),path=require("path"),C=require("../js/calc.js");
+const load=(f,v)=>new Function(fs.readFileSync(path.join(__dirname,"..",f),"utf8")+";return "+v)();
+const costs={tr:120,hd:25,cm:2};let n=0;
+const t=(name,f)=>{f();n++;console.log("✓",name)};
+t("net subtracts transport, handling, commission",()=>assert.strictEqual(C.net({p:2000,d:100},{tr:100,hd:20,cm:2}),1840));
+t("zero costs give the mandi price",()=>assert.strictEqual(C.net({p:100,d:50},{tr:0,hd:0,cm:0}),100));
+t("a nearer market can beat a higher price",()=>{const r=C.rank([{m:"Far",p:2700,d:900},{m:"Near",p:2600,d:50}],costs);assert.strictEqual(r[0].m,"Near")});
+t("esc blocks HTML injection",()=>assert.ok(!/[<>"]/.test(C.esc('<img src=x onerror="a()">'))));
+t("num clamps and rejects NaN",()=>{assert.strictEqual(C.num("abc",1,10),1);assert.strictEqual(C.num(999,1,10),10);assert.strictEqual(C.clampQty(0),1)});
+const M=load("js/data.js","M");
+t("every price row has market, grade, unit, ISO date and sane range",()=>M.forEach(x=>{assert.ok(x.m&&x.g&&x.u&&/^\d{4}-\d{2}-\d{2}$/.test(x.date));assert.ok(x.lo<=x.p&&x.p<=x.hi)}));
+const T=load("js/i18n.js","T");
+t("English and Hindi have identical keys",()=>assert.deepStrictEqual(Object.keys(T.en).sort(),Object.keys(T.hi).sort()));
+const pages=["index","sell","prices","together","buyers","orders"];
+t("6 pages exist and every local link/src resolves",()=>pages.forEach(p=>{const h=fs.readFileSync(path.join(__dirname,"..",p+".html"),"utf8");assert.ok(/<title>/.test(h)&&/lang="en"/.test(h));[...h.matchAll(/(?:href|src)="([^"#:]+)"/g)].forEach(m=>assert.ok(fs.existsSync(path.join(__dirname,"..",m[1])),p+" -> "+m[1]))}));
+const MORE=load("js/more.js","MORE");
+t("every clickable info card has a tip in MORE",()=>pages.forEach(p=>{const h=fs.readFileSync(path.join(__dirname,"..",p+".html"),"utf8");[...h.matchAll(/<div class="card rv"[^>]*><div class="ic"[^>]*>[^<]*<\/div><h3>(.*?)<\/h3>/g)].forEach(m=>assert.ok(MORE[m[1]],"missing tip: "+m[1]))}));
+console.log(`\n${n} tests passed`);

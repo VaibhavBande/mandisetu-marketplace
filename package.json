@@ -1,0 +1,1 @@
+{"name":"mandisetu","version":"1.0.0","scripts":{"test":"node tests/calc.test.js","start":"npx serve ."},"license":"MIT"}
